@@ -167,6 +167,7 @@ feature {NONE} -- Initialization
 				run_test (agent t.test_an_expander_slides_open_and_closed, "an_expander_slides_open_and_closed")
 				run_test (agent t.test_an_expander_slides_at_the_users_clicks_when_asked, "an_expander_slides_at_the_users_clicks_when_asked")
 				run_test (agent t.test_a_window_reports_its_size_after_layout, "a_window_reports_its_size_after_layout")
+				run_test (agent t.test_set_size_before_show_opens_at_that_size, "set_size_before_show_opens_at_that_size")
 				run_test (agent t.test_breakpoints_apply_and_the_last_match_wins, "breakpoints_apply_and_the_last_match_wins")
 				run_test (agent t.test_a_window_opens_in_its_breakpoint_layout, "a_window_opens_in_its_breakpoint_layout")
 				run_test (agent t.test_a_row_turns_into_a_column_with_its_children, "a_row_turns_into_a_column_with_its_children")

@@ -58,15 +58,22 @@ feature -- Access
 feature -- Size (1x-e)
 
 	set_opening_size (a_width, a_height: INTEGER)
-			-- Open at `a_width' by `a_height' device pixels (before the window is open).
+			-- Open at `a_width' by `a_height' device pixels (before the window is open). The
+			-- offscreen surface grows with it: `grow_to_fit' later passes the same size to
+			-- `resize_surface', which then sees no change and would not grow it (2026-11-29: a
+			-- `set_size' to most of the screen before `show' broke resize_surface's `fits').
 		require
 			not_open: not is_window_open
 			sized: a_width > 0 and a_height > 0
 		do
 			win_w := a_width
 			win_h := a_height
+			if win_w > alloc_w or win_h > alloc_h then
+				fit_back_buffer
+			end
 		ensure
 			set: win_w = a_width and win_h = a_height
+			fits: win_w <= alloc_w and win_h <= alloc_h
 		end
 
 feature -- Operation
