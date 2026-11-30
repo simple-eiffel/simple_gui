@@ -3678,6 +3678,23 @@ feature -- The remaining controls (1j)
 			l_window.close
 		end
 
+	test_set_size_before_show_opens_at_that_size
+			-- 1x-e regression (2026-11-29): a window resized before `show' to more than it was made at
+			-- (most of a screen) opens at that size. On Windows the offscreen surface grows with it;
+			-- before the fix, `resize_surface' failed its `fits' postcondition as the window opened.
+		local
+			l_window: GUI_WINDOW
+		do
+			create l_window.make ("Sized before showing", 400, 300)
+			l_window.set_content (create {GUI_LABEL}.make ("Big"))
+			l_window.set_size (1500, 900)
+			l_window.show
+			settle_window
+			wait_for_report (l_window, 1500)
+			assert ("opened at 1500 x 900: " + l_window.width.out + " x " + l_window.height.out, near (l_window.width, 1500) and near (l_window.height, 900))
+			l_window.close
+		end
+
 	test_breakpoints_apply_and_the_last_match_wins
 			-- 1y-a: of a window's breakpoints the last added that matches is applied; the one
 			-- before is unapplied first; with none matching, none is.
